@@ -1,0 +1,177 @@
+@media print {
+	body {
+		color: black ;
+		background: white ;
+	}
+}
+
+body {
+	background: #1b1b1b ;
+	color: #fff ;
+	margin-bottom: 200px ;
+	font-family: "Garamond", Georgia, serif, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji' ;
+}
+
+[id^="fn:"]{
+	font-size: small ;
+	color: lightgray ;
+}
+
+summary {
+	font-variant: italic ;
+	color: gray ;
+}
+
+details {
+	background: #2b2b2b ;
+}
+
+h1 {
+	color: chocolate ;
+}
+h2 {
+	color: sandybrown ;
+}
+h3 {
+	color: tan ;
+}
+h4 {
+	color: wheat ;
+}
+h5, h6 { color: cornsilk ; }
+
+strong {
+	color: wheat ;
+}
+
+a {
+	color: #33bbff ;
+	text-decoration: none ;
+}
+
+a:hover {
+	color: goldenrod ;
+}
+
+.titleimg {
+	align: center ;
+}
+
+.titleimg img {
+	margin: auto ;
+	max-width: 90% ;
+	max-height: 400px ;
+	display: block ;
+}
+
+figcaption {
+	text-align: center ;
+	font-style: italic ;
+	font-size: small ;
+	color: gray ;
+	max-width: 100% ;
+}
+
+h1,h2,h3,h4,h5,h6 {
+	text-align: center ;
+	clear: both ;
+}
+
+header {
+	text-align: center ;
+	font-family: "Fira Sans", sans-serif ;
+	padding-bottom: 15pt ;
+}
+header h1 {
+	font-size: 30pt ;
+	margin-bottom: 0 ;
+}
+header h2 {
+	margin-top: 0 ;
+	font-style: italic ;
+	padding: .5em ;
+}
+
+main {
+	max-width: 1000px ;
+	margin: auto ;
+}
+
+footer {
+	max-width: 600px ;
+	margin-left: auto ;
+	margin-right: auto ;
+	text-align: center ;
+	clear: both ;
+}
+
+code {
+	color: lime ;
+}
+
+p {
+	text-align: center ;
+}
+
+dl {
+	text-align: center ;
+}
+
+dt {
+	font-size: large ;
+}
+
+dd {
+	color: #aaa ;
+	font-size: small ;
+	margin-bottom: .5em ;
+	margin-left: 0 ;
+}
+
+.imgfig {
+	text-align: center ;
+}
+
+.rounded img {
+	border-radius: 50% ;
+}
+
+.maintab {
+	margin: auto ;
+	max-width: 600px ;
+	border: solid darkred 2px ;
+}
+.maintab a { display: block; width: 100% ; }
+
+.maintab tr td:first-child {
+	font-size: large ;
+}
+
+td,th {
+	padding: .5em ;
+	max-width: 500px ;
+	border: solid gray 1px ;
+	border-collapse: collapse ;
+}
+
+hr { clear: both ; }
+
+.column {
+	float: left ;
+	padding: 10px ;
+	box-sizing: border-box ;
+	width: 100% ;
+}
+
+@media (min-width: 1000px) {
+	.column {
+		max-width: 50% ;
+	}
+}
+
+.taglist {
+	max-width: 400px ;
+	margin: auto ;
+	text-align: center ;
+	margin-bottom: 1em ;
+}

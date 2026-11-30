@@ -175,3 +175,24 @@ hr { clear: both ; }
 	text-align: center ;
 	margin-bottom: 1em ;
 }
+
+.article-meta {
+	color: #aaa ;
+	font-size: 0.9em ;
+	margin-top: 0.4em ;
+	font-style: italic ;
+}
+
+.about-me {
+	max-width: 600px ;
+	margin: 0 auto 1.5em auto ;
+	text-align: left ;
+}
+
+.about-me ul {
+	padding-left: 1.2em ;
+}
+
+.about-me li {
+	margin-bottom: 0.35em ;
+}

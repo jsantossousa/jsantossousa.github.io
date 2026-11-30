@@ -53,6 +53,7 @@ ARTICLE_TEMPLATE = """<!DOCTYPE html>
 <main>
 <a href="/"><header>
 	<h1 id="tag_{slug}">{title}</h1>
+	<p class="article-meta">{author} &middot; {date}</p>
 </header></a>
 <article>
 
@@ -237,6 +238,7 @@ def extract_title_and_desc(metadata, body, filename):
         date_str = str(date_str)
 
     tags = metadata.get("tags", [])
+    author = metadata.get("author", "Jonas Sousa")
 
     return {
         "slug": slug,
@@ -244,6 +246,7 @@ def extract_title_and_desc(metadata, body, filename):
         "description": description,
         "date": date_str,
         "tags": tags,
+        "author": author,
     }
 
 def build_article(md_path):
@@ -263,6 +266,8 @@ def build_article(md_path):
         title=html.escape(info["title"]),
         slug=info["slug"],
         description=html.escape(info["description"]),
+        author=html.escape(info["author"]),
+        date=html.escape(info["date"]),
         content=content_html,
         tags_html=tags_html,
     )
@@ -324,7 +329,7 @@ def create_sample_if_needed():
     sample_file = CONTENT_DIR / "welcome.md"
     if not any(CONTENT_DIR.glob("*.md")):
         sample_file.write_text("""---
-title: Welcome to My Minimalist Webpage
+title: Welcome to My Webpage
 description: Why I chose static HTML, zero frameworks, and standard web conventions.
 date: 2026-11-05
 tags: [minimalism, web, software]

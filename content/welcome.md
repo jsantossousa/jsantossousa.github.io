@@ -1,5 +1,5 @@
 ---
-title: Welcome to My Minimalist Webpage
+title: Welcome to My Webpage
 description: Why I chose static HTML, zero frameworks, and standard web conventions.
 date: 2026-11-05
 tags: [minimalism, web, software]

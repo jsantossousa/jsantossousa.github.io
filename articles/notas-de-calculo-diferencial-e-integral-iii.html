@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Notas de Cálculo Diferencial e Integral III | Jonas Sousa</title>
+	<link rel="canonical" href="https://jsantossousa.github.io/articles/notas-de-calculo-diferencial-e-integral-iii.html">
+	<link rel="stylesheet" type="text/css" href="../style.css">
+	<link rel="icon" href="/favicon.ico">
+	<meta name="description" content="$$">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="index, follow">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+</head>
+<body>
+<main>
+<a href="/"><header>
+	<h1 id="tag_notas-de-calculo-diferencial-e-integral-iii">Notas de Cálculo Diferencial e Integral III</h1>
+	<p class="article-meta">Jonas Sousa &middot; 2020-12-17</p>
+</header></a>
+<article>
+
+<p><strong>1 . Derivada</strong>
+$$
+\frac{d\vec{r}}{dx} = {\dot{\vec{r}}(t)} = \lim_{h \rightarrow 0} \frac{\textbf{r}(t+h) - \textbf{r}(t)}{h}
+$$</p>
+<p>O vetor $\dot{\vec{r}}(t)$ é chamado de vetor tangente a curva C definida por r no ponto P (ponta de r(t)), desde que $\dot{\vec{r}}(t)$ exista e $\dot{\vec{r}}(t)$ diferente de 0. A $\textbf{reta tangente}$ a C em P é definida como sendo a reta que passa por P na direção de $\dot{\vec{r}}(t)$.</p>
+<p><strong>1.1 Teorema</strong></p>
+<p>Se 
+$$
+\vec{r}(t) = \left&lt;f(t), g(t), h(t)\right&gt;
+$$
+então 
+$$
+\dot{\vec{r}}(t) = \left&lt;f^{'}(t), g^{'}(t), h^{'}(t)\right&gt;
+$$</p>
+<p><strong>1.2 Exemplo 1</strong></p>
+<p>(a) Determine a derivada de $r(t) = (1+t^3) \hat{i} + t e^{-t} \hat{j} + sen2t \hat{k}$
+$$
+\dot{\vec{r}}(t) = \left&lt;3t^2, (1-t)e^{-t}, 2cos(2t)\right&gt;
+$$</p>
+<p>(b) Encontre a derivada tangente no ponto onde t=0.</p>
+<p>$$
+\dot{\vec{r}}(t) = \left&lt;0,1,2\right&gt;
+$$</p>
+<p><strong>1.3 Exemplo 2</strong></p>
+<p>Determine as equações paramétricas para a reta tangente à hélice com equações paramétricas
+$$
+\begin{cases}
+x = 2cost\\
+y = sen t\\
+z=t
+\end{cases}
+$$</p>
+<p>no ponto (0,1,$\pi$/2)
+$$
+r(t) = \left&lt;2cos t, sen t, t\right&gt;\\
+r'(t) = \left&lt;-2sen t, cos t, 1\right&gt;\\
+t = \pi / 2: r'(\pi/2) = \left&lt;-2,0,1\right&gt;
+$$
+As equações paramétricas da reta são:
+$$
+(x,y,z) = (x_0, y_0, z_0) + t(a,b,c)\\
+\\
+(x,y,z) = (0,1,\pi/2) + t(-2,0,1)\\
+\\
+(x,y,z) = (-2t, 1, \frac{\pi}{2} + t)
+$$
+<strong>2. Regras de derivação</strong>
+$$
+\frac{d}{dt}[u(t)+v(t)] = u'(t)+v'(t)
+$$</p>
+<p>$$
+\frac{d}{dt}[cv(t)] =cv'(t)
+$$</p>
+<p>$$
+\frac{d}{dt}[f(t)u(t)] =f'(t)u(t)+f(t)u'(t)
+$$</p>
+<p>$$
+\frac{d}{dt}[u(t) \cdot v(t)] =u'(t) \cdot v(t)+u(t) \cdot v'(t)
+$$</p>
+<p>$$
+\frac{d}{dt}[u(f(t))]=f'(t)u'(f(t))
+$$</p>
+<p>$$
+\frac{d}{dt}[u(t) \cdot v(t)] =u'(t) \cdot v(t)+u(t) \cdot v'(t)
+$$</p>
+<p><strong>3. Integrais</strong></p>
+<p>Podemos definir a integral definida de uma função vetorial como é feito para funções reais, mas, nesse caso, a integral definida é um vetor. Mas precisamente,a integral definida no intervalo [a,b] da função vetorial $r(t)\hat{i}+g(t)\hat{j}+h(t)\hat{k}$ é</p>
+<p>$$
+\int_{a}^b r(t) dt= \lim_{n \rightarrow \infty} \sum_{i=1}^n \vec{r}(t_i) \Delta t
+$$</p>
+<p>$$
+\lim_{n \rightarrow \infty} \left[\left( \sum_{i=1}^n f(t_i) \Delta t\right)\hat{\mathbf{i}} + \left( \sum_{i=1}^n g(t_i) \Delta t\right)\hat{\mathbf{j}} +\left( \sum_{i=1}^n h(t_i) \Delta t\right)\hat{\mathbf{k}} \right]
+$$</p>
+<p>Assim, a integral de uma função vetorial é o vetor cujas componentes são as integrais definidas das funções componentes.
+$$
+\int_{a}^b r(t)dt = \left(\int_{a}^b f(t)dt\right)\hat{\mathbf{i}} + \left(\int_{a}^b g(t)dt\right)\hat{\mathbf{j}} +\left(\int_{a}^b h(t)dt\right)\hat{\mathbf{k}}
+$$
+também podemos estender o torema fundamental do cálculo:</p>
+<p>$$
+\int_{a}^b r(t)dt =R(t)|_{a}^b =R(b)-R(a)
+$$</p>
+<p>Em que R é uma primitiva de r, ou seja, $\dot{\vec{R}}(t)= r(t).$</p>
+<p><em>Escrito por Thays Simeia Rocha Barros</em></p>
+<p><em>17 de Dezembro de 2020</em></p>
+
+<div style="clear:both" class="taglist">Related<br><a href="#">Calculo Iii</a></div>
+<br clear="both">
+</article>
+</main>
+<footer>
+	<a href="https://jsantossousa.github.io/">https://jsantossousa.github.io/</a>
+</footer>
+</body>
+</html>

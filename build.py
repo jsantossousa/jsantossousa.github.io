@@ -47,7 +47,7 @@ ARTICLE_TEMPLATE = """<!DOCTYPE html>
 	<link rel="icon" href="/favicon.ico">
 	<meta name="description" content="{description}">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="robots" content="index, follow">
+	<meta name="robots" content="index, follow">{math_head}
 </head>
 <body>
 <main>
@@ -181,11 +181,40 @@ def builtin_markdown_to_html(text):
 
     return "\n".join(html_out)
 
+KATEX_HEAD = """
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+	<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>"""
+
+def protect_math(text):
+    """Replace $$...$$ and $...$ math blocks with placeholders before Markdown parsing."""
+    math_blocks = []
+
+    def _store(match):
+        idx = len(math_blocks)
+        expr = html.escape(match.group(0), quote=False)
+        math_blocks.append(expr)
+        return f"@@MATH_BLOCK_{idx}@@"
+
+    # Protect display math first, then inline math
+    text = re.sub(r'\$\$.*?\$\$', _store, text, flags=re.DOTALL)
+    text = re.sub(r'(?<!\\)\$(?!\s)([^\n$]+?)(?<!\s)\$', _store, text)
+    return text, math_blocks
+
+def restore_math(html_text, math_blocks):
+    """Restore protected math blocks after Markdown parsing."""
+    for idx, expr in enumerate(math_blocks):
+        html_text = html_text.replace(f"@@MATH_BLOCK_{idx}@@", expr)
+    return html_text
+
 def md_to_html(text):
     """Converts markdown to HTML using python-markdown if available, else builtin."""
+    protected_text, math_blocks = protect_math(text)
     if HAS_MARKDOWN:
-        return markdown.markdown(text, extensions=['fenced_code', 'tables', 'codehilite'])
-    return builtin_markdown_to_html(text)
+        rendered = markdown.markdown(protected_text, extensions=['fenced_code', 'tables', 'codehilite'])
+    else:
+        rendered = builtin_markdown_to_html(protected_text)
+    return restore_math(rendered, math_blocks)
 
 def generate_tags_html(tags):
     """Renders Luke Smith's classic tag footer."""
@@ -217,7 +246,7 @@ def extract_title_and_desc(metadata, body, filename):
 
     slug = metadata.get("slug") or slugify(title) or fallback_slug
 
-    description = metadata.get("description", "")
+    description = metadata.get("description") or metadata.get("summary") or ""
     if not description:
         # Search for first paragraph
         for line in body.splitlines():
@@ -261,6 +290,7 @@ def build_article(md_path):
     body_clean = re.sub(r'^#\s+' + re.escape(info["title"]) + r'\s*$', '', body, flags=re.MULTILINE).strip()
     content_html = md_to_html(body_clean)
     tags_html = generate_tags_html(info["tags"])
+    math_head = KATEX_HEAD if "$" in body_clean else ""
 
     article_html = ARTICLE_TEMPLATE.format(
         title=html.escape(info["title"]),
@@ -270,6 +300,7 @@ def build_article(md_path):
         date=html.escape(info["date"]),
         content=content_html,
         tags_html=tags_html,
+        math_head=math_head,
     )
 
     ARTICLES_DIR.mkdir(parents=True, exist_ok=True)
@@ -295,8 +326,9 @@ def update_index_page(articles):
     for art in articles:
         link = f"articles/{art['slug']}.html"
         title = html.escape(art["title"])
+        date = html.escape(art["date"])
         desc = html.escape(art["description"]) if art["description"] else ""
-        items.append(f'<dt><a href="{link}">{title}</a></dt>')
+        items.append(f'<dt><a href="{link}">{title}</a> <small class="article-meta">({date})</small></dt>')
         if desc:
             items.append(f'<dd>{desc}</dd>')
         items.append('')
@@ -308,15 +340,19 @@ def update_index_page(articles):
     if re.search(marker_pattern, content, re.DOTALL):
         new_content = re.sub(
             marker_pattern,
-            f"\\1\n{dl_inner}\n\\3",
+            lambda m: f"{m.group(1)}\n{dl_inner}\n{m.group(3)}",
             content,
             flags=re.DOTALL
         )
     else:
         # Replace existing <dl> inside writings section
         pattern = r'(<h2>Some writings:</h2>\s*<dl>)(.*?)(</dl>)'
-        replacement = f'\\1\n<!-- ARTICLES_START -->\n{dl_inner}\n<!-- ARTICLES_END -->\n\\3'
-        new_content = re.sub(pattern, replacement, content, flags=re.DOTALL)
+        new_content = re.sub(
+            pattern,
+            lambda m: f"{m.group(1)}\n<!-- ARTICLES_START -->\n{dl_inner}\n<!-- ARTICLES_END -->\n{m.group(3)}",
+            content,
+            flags=re.DOTALL
+        )
 
     with open(INDEX_FILE, "w", encoding="utf-8") as f:
         f.write(new_content)

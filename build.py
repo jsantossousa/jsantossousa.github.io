@@ -15,6 +15,7 @@ import os
 import sys
 import re
 import html
+import unicodedata
 from pathlib import Path
 from datetime import datetime
 
@@ -194,9 +195,16 @@ def generate_tags_html(tags):
     tag_links = [f'<a href="#">{html.escape(t.title())}</a>' for t in tags]
     return f'<div style="clear:both" class="taglist">Related<br>{" &middot; ".join(tag_links)}</div>'
 
+def slugify(text):
+    """Convert text to a URL-friendly ASCII slug."""
+    normalized = unicodedata.normalize("NFKD", text)
+    ascii_text = normalized.encode("ascii", "ignore").decode("ascii")
+    slug = re.sub(r"[^a-zA-Z0-9]+", "-", ascii_text.lower()).strip("-")
+    return slug
+
 def extract_title_and_desc(metadata, body, filename):
     """Extract or infer title and description from frontmatter or content."""
-    slug = Path(filename).stem
+    fallback_slug = Path(filename).stem
     title = metadata.get("title")
     if not title:
         # Search for first # Header in body
@@ -204,7 +212,9 @@ def extract_title_and_desc(metadata, body, filename):
         if match:
             title = match.group(1).strip()
         else:
-            title = slug.replace("-", " ").title()
+            title = fallback_slug.replace("-", " ").title()
+
+    slug = metadata.get("slug") or slugify(title) or fallback_slug
 
     description = metadata.get("description", "")
     if not description:

@@ -42,7 +42,7 @@ ARTICLE_TEMPLATE = """<!DOCTYPE html>
 <head>
 	<meta charset="utf-8">
 	<title>{title} | Jonas Sousa</title>
-	<link rel="canonical" href="https://jsantossousa.github.io/articles/{slug}.html">
+	<link rel="canonical" href="https://caerulanebulae.xyz/articles/{slug}.html">
 	<link rel="stylesheet" type="text/css" href="../style.css">
 	<link rel="icon" href="/favicon.ico">
 	<meta name="description" content="{description}">
@@ -64,7 +64,7 @@ ARTICLE_TEMPLATE = """<!DOCTYPE html>
 </article>
 </main>
 <footer>
-	<a href="https://jsantossousa.github.io/">https://jsantossousa.github.io/</a>
+	<a href="https://caerulanebulae.xyz/">https://caerulanebulae.xyz/</a>
 </footer>
 </body>
 </html>

@@ -1,3 +1,9 @@
+---
+title: Sobre a busca de Deus
+description: Reflexão sobre a confiança em Deus nas Escrituras — de Abraão e Jó — e o encontro entre a razão natural, a Graça e a busca da Verdade.
+date: 2026-11-30
+---
+
 # Sobre a busca de Deus
 
 A história da salvação da raça humana que perpassa as Escrituras é uma história de confiança entre o Criador e a criatura. Relata Gênesis 12,1 que Abrão, depois Abraão, recebe de Deus o chamado: 'Sai de tua terra, da tua parentela e da casa de teu pai, para a terra que eu te mostrarei'. A Tradição relata que a terra de Abrão era pagã e cultuava deuses terrenos; logo, o custo para que ele confiasse em Deus era total. Mesmo assim, abandona tudo e segue com Sarai, Ló e o povo que reunira. Essa passagem é profunda porque dá início à linhagem do povo escolhido, da qual virá Davi; este, embora escolhido, também provém de uma eleição inicial, de um chamado. Muitas vezes, essa confiança nasce da escuta de um chamado explícito; às vezes, de uma provação, como no caso de Jó 1,21, que expressa sua resposta ao sofrimento causado pelo tentador: 'O Senhor o deu, o Senhor o tirou; bendito seja o nome do Senhor'. Mesmo em profundo sofrimento, diante de perdas materiais, familiares e de intensa provação espiritual, Jó não deixa de escolher confiar em Deus. O que faz um homem sair de sua cidade e trilhar um novo caminho? O que o faz não se desesperar perante o sofrimento? Quando encontra forças maiores do que ele mesmo, o homem se recolhe, mas sua confiança permanece como um reflexo: ela só o abandona se ele a abandonar primeiro.

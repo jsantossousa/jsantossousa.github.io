@@ -214,6 +214,8 @@ def extract_title_and_desc(metadata, body, filename):
             if line and not line.startswith(("#", "-", "*", ">", "```", "---")):
                 description = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', line)
                 description = re.sub(r'[*_`]', '', description)
+                if len(description) > 180:
+                    description = description[:177].rsplit(" ", 1)[0] + "..."
                 break
 
     date_str = metadata.get("date")
